@@ -1,0 +1,7 @@
+Apuntes Spring boot.
+
+ - Para empezar la configuracion de Spring, tenemos que meternos en Spring Initializr. 
+ - Realizaremos las configuraciones necesarias para el proyecto que queramos hacer y se descarga un zip.
+ - Para crear automaticamente el entorno con IntelliJ, una practica recomendada es abrir el proyecto a traves del archibo Pom.xml.
+ 
+ Se creará en nuestro proyecto una clase llamada Application... Nos hará de main en nuestros proyectos de Spring

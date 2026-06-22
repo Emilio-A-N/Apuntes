@@ -1,0 +1,43 @@
+1. Capa de Modelo (Persistencia)
+Estas definen cómo se guardan y estructuran los datos.
+
+ - @Entity: Marca una clase como una entidad de base de datos. Cada objeto de esta clase se convertirá en una fila dentro de una tabla.
+
+ - @Id: Identifica el campo que será la clave primaria (la columna que hace única a cada fila).
+
+ - @GeneratedValue(strategy = GenerationType.IDENTITY): Indica que el valor del ID no lo pone el usuario, sino que la base de datos lo genera automáticamente (autoincremento).
+
+
+
+2. Capa de Acceso a Datos (Comunicación)
+ - @Repository: Se usa sobre una interfaz. Indica a Spring que esta clase es la encargada de interactuar con la base de datos. Al extender JpaRepository, Spring implementa 
+automáticamente los métodos para buscar, guardar, borrar o actualizar.
+
+
+
+3. Capa de Lógica de Negocio
+ - @Service: Se coloca sobre una clase que contiene la "lógica de negocio" (cálculos, validaciones, reglas del juego). Indica que esta clase es un componente gestionado por Spring, 
+permitiendo que sea inyectada en otros sitios.
+
+
+
+
+4. Capa de Controladores (API Web)
+ - @RestController: Indica que esta clase es un controlador que manejará peticiones HTTP y devolverá los datos directamente (típicamente en formato JSON).
+
+ - @RequestMapping("/ruta"): Define la URL base para todas las peticiones que entren a este controlador (ej. /api/alumnos).
+
+Anotaciones de métodos HTTP (Las acciones):
+ - @GetMapping: Define que un método se ejecutará cuando llegue una petición de tipo GET (cuando alguien quiere consultar información).
+
+ - @PostMapping: Define que un método se ejecutará cuando llegue una petición de tipo POST (cuando alguien quiere enviar datos nuevos para guardarlos).
+
+ - @PutMapping: Se usa para peticiones que quieren actualizar un recurso existente.
+
+ - @DeleteMapping: Se usa para peticiones que quieren borrar un recurso específico.
+
+
+
+5. Capa de Inyección (Configuración)
+ - @Autowired: Es la orden directa para Spring: "Busca una instancia de este tipo que ya exista y conéctala aquí". Así es como un controlador obtiene acceso a un servicio, o un 
+servicio a un repositorio, sin que tú tengas que hacer un new.

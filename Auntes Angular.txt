@@ -1,0 +1,34 @@
+# 🅰️ Manual de Referencia de Angular: Infraestructura y Flujo de Componentes
+
+## 🛠️ 1. Requisitos e Instalación
+*   **Node.js:** Necesario para gestionar los paquetes y dependencias compatibles con Angular.
+*   **Angular CLI:** Una vez instalado Node, nos situamos en la terminal de VS Code y ejecutamos el siguiente comando para crear el búnker del proyecto:
+```bash
+    ng new nombre-del-proyecto
+    ```
+    *Al ejecutarlo, seleccionas el sistema de estilos que prefieras y se creará automáticamente toda la infraestructura base.*
+
+---
+
+## 📂 2. Archivos e Infraestructura Clave
+
+### El "Cerebro" y el Entorno
+*   **`angular.json` (El Cerebro del Framework):** Archivo de infraestructura que le dice a Angular CLI cómo compilar y empaquetar el proyecto. Aquí se registran recursos pesados o librerías externas (como Bootstrap) a nivel de compilación.
+*   **`package.json` (El Manifiesto):** El inventario oficial del proyecto. Guarda el nombre de tu app, los scripts de consola (como `ng serve`) y la lista con las versiones exactas de todas las librerías instaladas.
+*   **`public/` (Recursos Estáticos):** *Nota: En las versiones modernas de Angular, sustituye al antiguo enfoque de `src/assets/`.* Todo lo que metas aquí (imágenes, iconos) se mapea directamente a la raíz de la aplicación sin necesidad de configurar manualmente el `angular.json`.
+
+### El Núcleo de la Aplicación
+*   **`src/index.html` (El Lienzo Único):** La única página HTML real que se envía al navegador (Single Page Application). Solo contiene la etiqueta principal `<app-root>`, que funciona como la plaza de parking donde Angular irá inyectando los componentes dinámicamente.
+*   **`src/main.ts` (El Interruptor):** El punto de entrada absoluto del programa. Lo primero que lee el navegador para encender el motor de Angular y arrancar el componente raíz (`App`).
+*   **`src/styles.css` (El Estilo Global):** La hoja de estilos general. Todo lo que escribas aquí afecta a toda la aplicación por igual (idóneo para configuraciones globales).
+
+---
+
+## 🧱 3. Gestión y Creación de Componentes
+
+Un **Componente** no es solamente una simulación de un archivo HTML suelto, sino que puede ser cualquier elemento visual reutilizable (por ejemplo, un botón, una tarjeta o una barra de navegación).
+
+### Creación limpia por Terminal
+Para generar un componente saltándote los archivos de pruebas y manteniendo el diseño unificado en el TypeScript, nos situamos en la raíz del proyecto y ejecutamos:
+```bash
+ng generate component nombre-del-componente --inline-template --skip-tests
